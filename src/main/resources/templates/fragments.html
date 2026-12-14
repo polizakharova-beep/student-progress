@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><body>
+<head th:fragment="head"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><title>Учёт успеваемости</title></head>
+<nav th:fragment="nav" class="navbar navbar-expand-lg bg-dark navbar-dark mb-4"><div class="container"><a class="navbar-brand" href="/">Учёт успеваемости</a><div class="navbar-nav"><a class="nav-link" href="/groups">Группы</a><a class="nav-link" href="/students">Студенты</a><a class="nav-link" href="/students/import">Импорт CSV</a><a class="nav-link" href="/disciplines">Дисциплины</a><a class="nav-link" href="/assignments">Назначения</a><a class="nav-link" href="/lessons">Занятия</a><a class="nav-link" href="/practical-works">Работы</a><a class="nav-link" href="/statistics">Статистика</a></div></div></nav>
+<div th:fragment="messages" class="container"><div th:if="${success}" class="alert alert-success" th:text="${success}"></div><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div></div>
+</body></html>

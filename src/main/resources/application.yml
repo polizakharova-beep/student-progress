@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: student-progress
+  thymeleaf:
+    cache: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+app:
+  database-path: ${APP_DATABASE_PATH:./data/student-progress.db}
+server:
+  address: 127.0.0.1
+  port: 8080

@@ -1,0 +1,6 @@
+package ru.university.studentprogress.controller;
+import org.springframework.stereotype.Controller;import org.springframework.ui.Model;import org.springframework.web.bind.annotation.*;import org.springframework.web.servlet.mvc.support.RedirectAttributes;import ru.university.studentprogress.service.AcademicService;import ru.university.studentprogress.service.CatalogService;
+@Controller public class AssignmentController { private final AcademicService academic; private final CatalogService catalog; public AssignmentController(AcademicService academic,CatalogService catalog){this.academic=academic;this.catalog=catalog;}
+ @GetMapping("/assignments") public String page(Model m){m.addAttribute("groups",catalog.allGroups());m.addAttribute("disciplines",catalog.disciplines());m.addAttribute("items",academic.groupDisciplines());return "assignments";}
+ @PostMapping("/assignments") public String save(@RequestParam long groupId,@RequestParam long disciplineId,RedirectAttributes ra){try{if(academic.assignmentExists(groupId,disciplineId))throw new IllegalArgumentException();academic.assign(groupId,disciplineId);ra.addFlashAttribute("success","Дисциплина назначена группе");}catch(Exception e){ra.addFlashAttribute("error","Такое назначение уже существует или некорректно");}return "redirect:/assignments";}
+}
